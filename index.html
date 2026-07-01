@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Romantis</title>
+    <style>
+        /* --- CSS STYLING --- */
+        :root {
+            --primary-color: #d4a373;
+            --secondary-color: #fefae0;
+            --text-color: #333333;
+            --bg-color: #faedcd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            text-align: center;
+        }
+
+        /* Hero Section */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            font-family: 'Georgia', serif;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        /* Section Umum */
+        section {
+            padding: 60px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-family: 'Georgia', serif;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+
+        /* Mempelai Section */
+        .couple {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .bride, .groom {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            flex: 1;
+            min-width: 250px;
+        }
+
+        /* Countdown Timer */
+        .countdown-container {
+            background-color: var(--bg-color);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .time-box {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            min-width: 70px;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* Acara / Lokasi */
+        .event-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #bc8a5f;
+        }
+
+        /* Buku Tamu / RSVP */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        input, select, textarea {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .wishes-list {
+            margin-top: 30px;
+            text-align: left;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .wish-item {
+            background: #fff;
+            padding: 15px;
+            border-left: 5px solid var(--primary-color);
+            border-radius: 0 5px 5px 0;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <p>THE WEDDING OF</p>
+        <h1>YURIS & TASYA</h1>
+        <p>09 . 06 . 2026</p>
+    </header>
+
+    <section id="mempelai">
+        <h2>Kedua Mempelai</h2>
+        <div class="couple">
+            <div class="groom">
+                <h3>Yuris</h3>
+                <p style="margin: 10px 0; color: #777;">Putra dari bapa DENI & Ibu NOVI</p>
+            </div>
+            <div class="bride">
+                <h3>Tasya</h3>
+                <p style="margin: 10px 0; color: #777;">Putri dari bapa BUDI & Ibu FITRI</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="hitung-mundur">
+        <div class="countdown-container">
+            <h2>Menuju Hari Bahagia</h2>
+            <div class="countdown">
+                <div class="time-box">
+                    <span id="days">00</span> Hari
+                </div>
+                <div class="time-box">
+                    <span id="hours">00</span> Jam
+                </div>
+                <div class="time-box">
+                    <span id="minutes">00</span> Menit
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span> Detik
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="acara">
+        <h2>Rangkaian Acara</h2>
+        <div class="event-card">
+            <h3>Akad Nikah</h3>
+            <p style="margin-top: 10px;">Pukul 09.00 WIB - Selesai</p>
+            <p>Lingkungan tegalsari,sumedang, West Java</P>
+            <a href="https://maps.google.com" target="_blank" class="btn">Lihat Peta Lokasi</a>
+        </div>
+        <div class="event-card">
+            <h3>Resepsi</h3>
+            <p style="margin-top: 10px;">Pukul 11.00 WIB - 17.00 WIB</p>
+            <p>Lingkungan tegalsari,sumedang, West Java</p>
+        </div>
+    </section>
+
+    <section id="rsvp">
+        <h2>Buku Tamu & Ucapan</h2>
+        <form id="rsvp-form">
+            <input type="text" id="nama" placeholder="Nama Anda" required>
+            <select id="kehadiran" required>
+                <option value="">Konfirmasi Kehadiran</option>
+                <option value="Hadir">Hadir</option>
+                <option value="Tidak Hadir">Tidak Hadir</option>
+            </select>
+            <textarea id="ucapan" rows="4" placeholder="Berikan ucapan & doa restu..." required></textarea>
+            <button type="submit" class="btn">Kirim Ucapan</button>
+        </form>
+
+        <div class="wishes-list" id="wishes-container">
+            </div>
+    </section>
+
+    <footer>
+        <p>Terima Kasih atas Doa Restu Anda</p>
+        <p style="font-size: 0.8rem; margin-top: 5px;">&copy; 2026 Yuris & Tasya Wedding.</p>
+    </footer>
+
+    <script>
+        // 1. COUNTDOWN TIMER
+        // Atur tanggal pernikahan di sini (Format: Bulan Hari, Tahun Jam:Menit:Detik)
+        const weddingDate = new Date("JULI 3, 2026 09:00:00").getTime();
+
+        const countdownFunc = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            // Perhitungan waktu
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Tampilkan hasil ke elemen HTML
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+
+            // Jika hitung mundur selesai
+            if (distance < 0) {
+                clearInterval(countdownFunc);
+                document.getElementById("hitung-mundur").innerHTML = "<h2>Acara Sedang / Sudah Berlangsung!</h2>";
+            }
+        }, 1000);
+
+        // 2. INTERAKTIF BUKU TAMU (RSVP)
+        const rsvpForm = document.getElementById('rsvp-form');
+        const wishesContainer = document.getElementById('wishes-container');
+
+        rsvpForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Mencegah halaman reload saat submit
+
+            // Mengambil nilai input
+            const nama = document.getElementById('nama').value;
+            const kehadiran = document.getElementById('kehadiran').value;
+            const ucapan = document.getElementById('ucapan').value;
+
+            // Membuat elemen kotak ucapan baru
+            const wishItem = document.createElement('div');
+            wishItem.classList.add('wish-item');
+            wishItem.innerHTML = `
+                <strong>${nama}</strong> <span style="font-size:0.8rem; color:#777;">(${kehadiran})</span>
+                <p style="margin-top: 5px; color:#555;">${ucapan}</p>
+            `;
+
+            // Menambahkan ucapan ke bagian atas daftar
+            wishesContainer.insertBefore(wishItem, wishesContainer.firstChild);
+
+            // Reset form setelah kirim
+            rsvpForm.reset();
+        });
+    </script>
+</body>
+</html>
