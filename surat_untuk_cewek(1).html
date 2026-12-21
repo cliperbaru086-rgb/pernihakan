@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surat Untukmu 💗</title>
+<style>
+*{box-sizing:border-box}
+:root{--pink:#ff6f9f;--deep:#d80b4a;--cream:#fff3f7}
+body{margin:0;min-height:100vh;font-family:'Trebuchet MS',Arial,sans-serif;color:#fff;background:radial-gradient(circle at 20% 15%,#ffb1c9 0,#fa668e 38%,#df174f 78%,#b9003d 100%);overflow-x:hidden;display:flex;align-items:center;justify-content:center;padding:24px 14px}
+.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.heart{position:absolute;bottom:-40px;color:#ffd5e4;opacity:.75;animation:floatUp linear infinite;text-shadow:0 2px 10px #b8004c66}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+.wrap{width:min(100%,440px);position:relative;z-index:1}
+.card{background:linear-gradient(145deg,#ffb1c8dd,#ff6e99dd);border:1px solid #ffffff55;border-radius:28px;padding:28px 23px 24px;text-align:center;box-shadow:0 18px 55px #8c003b55,inset 0 1px #ffffff88;backdrop-filter:blur(10px);animation:appear .7s ease}
+@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.bunny{font-size:82px;line-height:1.2;filter:drop-shadow(0 5px 4px #9b174455);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}
+h1{font-family:Georgia,serif;font-style:italic;font-weight:normal;font-size:37px;color:#4e1029;margin:12px 0}
+.intro{font-size:16px;line-height:1.75;color:#fff8fb;margin:12px 0 22px}
+button{border:0;border-radius:30px;padding:15px 20px;width:100%;font-size:16px;font-weight:bold;color:white;background:linear-gradient(100deg,#f52c68,#bf003e);box-shadow:0 7px 18px #a9003b55;cursor:pointer;transition:.2s}
+button:active{transform:scale(.98)}
+button:hover{filter:brightness(1.07)}
+.small{font-size:12px;opacity:.8;margin-top:18px}
+#letter{display:none;text-align:left;padding:25px 23px}
+#letter h2{text-align:center;font-family:Georgia,serif;font-style:italic;color:#59152f;font-size:29px;margin:0 0 18px}
+#letter p{color:#fff9fb;font-size:15px;line-height:1.85;margin:0 0 14px}
+.page-count{text-align:center;color:#ffe6ee;font-size:12px;margin:16px 0}
+.nav{display:flex;gap:10px}
+.nav button{flex:1;padding:13px 8px}
+.nav .back{background:#ffffff35;box-shadow:none}
+#ending{display:none;text-align:center}
+#ending h2{font-family:Georgia,serif;color:#59152f;font-style:italic;font-size:31px}
+#ending p{line-height:1.8}
+#restart{margin-top:12px}
+@media(max-width:380px){.card{padding:23px 18px}h1{font-size:32px}.bunny{font-size:70px}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<main class="wrap">
+  <section class="card" id="welcome">
+    <div class="bunny">🐰💗</div>
+    <h1>Hai, Cantik!</h1>
+    <p class="intro">Aku punya sedikit pesan untuk kamu. Luangkan waktu sebentar, ya. Ada sesuatu yang ingin aku sampaikan dari hati. 💌</p>
+    <button onclick="openLetter()">Buka Surat 💌</button>
+    <div class="small">dibuat khusus untuk seseorang yang istimewa ♡</div>
+  </section>
+
+  <section class="card" id="letter">
+    <div class="bunny" style="font-size:54px;text-align:center">🌷</div>
+    <h2 id="pageTitle">Untuk Kamu</h2>
+    <div id="pageText"></div>
+    <div class="page-count" id="counter"></div>
+    <div class="nav">
+      <button class="back" id="prev" onclick="changePage(-1)">← Kembali</button>
+      <button id="next" onclick="changePage(1)">Lanjut →</button>
+    </div>
+  </section>
+
+  <section class="card" id="ending">
+    <div class="bunny">🐰💕</div>
+    <h2>Terima Kasih, Cantik!</h2>
+    <p>Semoga setelah membaca surat kecil ini, kamu tahu bahwa kamu berharga dan pantas mendapatkan banyak hal baik. Tetap jadi diri kamu yang luar biasa, ya. 🌸</p>
+    <p><b>Dengan penuh rasa sayang ♡</b></p>
+    <button id="restart" onclick="location.reload()">Baca Lagi 💗</button>
+  </section>
+</main>
+<script>
+const pages=[
+ {title:"Ada Sesuatu...",text:[
+ "Hai, kamu. Terima kasih sudah meluangkan waktu untuk membaca surat kecil ini. Aku mungkin tidak selalu pandai mengungkapkan perasaan lewat kata-kata, tetapi kali ini aku ingin mencoba.",
+ "Aku cuma ingin kamu tahu bahwa kehadiranmu itu berarti. Hal-hal sederhana darimu terkadang bisa membuat hari terasa lebih menyenangkan."
+ ]},
+ {title:"Untuk Kamu yang Hebat",text:[
+ "Kalau suatu hari terasa berat, jangan lupa bahwa kamu sudah melewati banyak hal sampai sejauh ini. Kamu tidak harus selalu terlihat kuat dan tidak perlu memaksakan diri untuk baik-baik saja setiap waktu.",
+ "Istirahatlah kalau lelah, tersenyumlah saat bahagia, dan jangan terlalu keras kepada diri sendiri. Kamu juga pantas mendapat perhatian dan kebaikan."
+ ]},
+ {title:"Jangan Lupa Tersenyum",text:[
+ "Aku harap kamu selalu dikelilingi orang-orang yang tulus, mendapatkan banyak alasan untuk tersenyum, dan berani mengejar semua hal yang kamu impikan.",
+ "Terima kasih sudah menjadi dirimu sendiri. Semoga hari-harimu dipenuhi hal kecil yang membuat hati hangat."
+ ]},
+ {title:"Satu Pesan Terakhir",text:[
+ "Jangan pernah merasa bahwa dirimu tidak cukup. Kamu berharga, kamu istimewa, dan kamu layak bahagia. Tetaplah tumbuh menjadi versi terbaik dari dirimu, dengan caramu sendiri.",
+ "Sampai di sini dulu surat kecilnya. Kalau kamu tersenyum setelah membacanya, berarti pesan ini sampai dengan baik. 💗"
+ ]}
+];
+let current=0;
+function openLetter(){document.getElementById('welcome').style.display='none';document.getElementById('letter').style.display='block';render()}
+function render(){
+ const p=pages[current];
+ document.getElementById('pageTitle').textContent=p.title;
+ document.getElementById('pageText').innerHTML=p.text.map(t=>`<p>${t}</p>`).join('');
+ document.getElementById('counter').textContent=`Halaman ${current+1} dari ${pages.length}`;
+ document.getElementById('prev').style.visibility=current===0?'hidden':'visible';
+ document.getElementById('next').textContent=current===pages.length-1?'Selesai 💗':'Lanjut →';
+}
+function changePage(step){
+ if(step===1&&current===pages.length-1){document.getElementById('letter').style.display='none';document.getElementById('ending').style.display='block';return}
+ current=Math.max(0,Math.min(pages.length-1,current+step));render();
+}
+const heartBox=document.getElementById('hearts');
+for(let i=0;i<24;i++){let h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','💗','💕'][i%4];h.style.left=Math.random()*100+'%';h.style.fontSize=(14+Math.random()*22)+'px';h.style.animationDuration=(7+Math.random()*10)+'s';h.style.animationDelay=(-Math.random()*15)+'s';heartBox.appendChild(h)}
+</script>
+</body>
+</html>
